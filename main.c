@@ -1,27 +1,15 @@
 #include <stdio.h>
 #include <stdint.h>
-#include <stddef.h>
-
-void foo(int s[])
-{
-    for(int i = 0; i < 1024; i++)
-        s[i] = i;
-
-    int* ps = s;
-    for(int i = 0; i < 5; i++)
-        *s++ = 4;
-
-    for(int i = 0; i < 8; i++)
-        printf("s[%d]: %d\n", i, s[i]);
-
-    ptrdiff_t c = s-ps;
-    printf("d: %td\n", c);
-}
 
 int main()
 {
-    int s[1024];
-    foo(s);
+    printf("sizeof void* %zu\n", sizeof(void*));
+    printf("sizeof char* %zu\n", sizeof(char*));
+    printf("sizeof unsigned char* %zu\n", sizeof(unsigned char*));
+    printf("sizeof int* %zu\n", sizeof(int*));
+    printf("sizeof unsigned int* %zu\n", sizeof(unsigned int*));
+    printf("sizeof int32_t* %zu\n", sizeof(int32_t*));
+    printf("sizeof int16_t* %zu\n", sizeof(int16_t*));
 
     return 0;
 }
